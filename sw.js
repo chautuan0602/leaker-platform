@@ -1,5 +1,5 @@
 // Tạo bởi web.cjs. Tên bộ nhớ đổi theo nội dung, nên mỗi lần đăng bản mới trình duyệt tự nhận ra.
-const cacheName='leaker-web-3.2.11-cfeb09aac44a',files=["./","bundle.js","style.css","web.js","web.css","manifest.webmanifest","leaker-icon.png","icon-180.png","icon-192.png","icon-512.png"]
+const cacheName='leaker-web-3.2.11-28438279352b',files=["./","bundle.js","style.css","web.js","web.css","manifest.webmanifest","leaker-icon.png","icon-180.png","icon-192.png","icon-512.png"]
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'}))))))
 self.addEventListener('message',e=>{if(e.data==='activate')self.skipWaiting()})
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('leaker-web-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
