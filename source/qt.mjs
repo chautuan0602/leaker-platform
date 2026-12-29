@@ -104,13 +104,15 @@ export function ssmt(bars,start,w,pairs,options={}){
  cisd.unshift({side,cycle:y.id,ci0:at,created:i,lvl,hp,conf,confI:conf?i:-1,retestI:-1,pending:false})
  }
  function step(y,i,c,current){
- const k=key(w[i],y.period),fresh=k!==y.key
+ // Micro có thể bám vạch New York trong khi 90 phút vẫn theo múi giờ đã lưu.
+ const clock=y.id===0&&opt.microClock?opt.microClock:w
+ const k=key(clock[i],y.period),fresh=k!==y.key
  if(fresh){
  if(y.key!==null){
  y.a.prev=y.a.cur;y.q1=y.q
  for(const p of y.pairs)p.b.prev=p.b.cur
  }
- y.key=k;y.q=quarter(w[i],y.period);y.a.cur=begin(i,c)
+ y.key=k;y.q=quarter(clock[i],y.period);y.a.cur=begin(i,c)
  y.pairs.forEach((p,n)=>p.b.cur=current[n]?begin(i,current[n]):null)
  }else{
  extend(y.a.cur,i,c)
